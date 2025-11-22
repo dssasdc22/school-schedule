@@ -1,0 +1,233 @@
+﻿/* style.css — школьный минимализм */
+
+/* Общий фон и шрифты */
+body {
+    background: url('school.jpg') center/cover no-repeat fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+    /* Затемнение фона для лучшей читаемости */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: -1;
+    }
+
+/* Основной контейнер */
+.container {
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+/* Карточки */
+.card, .content-box {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(4px);
+    border: none; /* убираем стандартную рамку Bootstrap */
+}
+
+/* Заголовки дней в расписании (единый школьный стиль) */
+.school-day-header {
+    background-color: #1a3a5f; /* тёмно-синий, как школьная форма */
+    color: white;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 10px 10px 0 0;
+    margin: -24px -24px 24px -24px;
+    font-size: 1.2rem;
+}
+
+/* Заголовки страниц */
+h1, h2, h3, h4, h5 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+/* Заголовки дней для ученика (в расписании) */
+.schedule-day-title {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 12px;
+    background: rgba(26, 58, 95, 0.5); /* полупрозрачный синий */
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 1.1rem;
+}
+
+/* Общие кнопки */
+.btn {
+    font-weight: 600;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+/* Цвета кнопок */
+.btn-primary {
+    background: #2c7be5;
+    color: white;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    color: #6c757d;
+    border: 1px solid #ced4da;
+}
+
+/* Списки уроков (для ученика) */
+.list-group-item {
+    background: rgba(248, 249, 250, 0.95);
+    border-left: 4px solid #1a3a5f;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+    .list-group-item.text-muted {
+        border-left-color: #adb5bd;
+        color: #6c757d;
+    }
+
+/* Формы */
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+}
+
+    .form-control:focus {
+        border-color: #1a3a5f;
+        box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.2);
+        outline: none;
+    }
+
+/* Сообщения */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+/* === КНОПКИ ВЫБОРА РОЛИ === */
+.role-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn-role {
+    padding: 16px 24px;
+    font-size: 1rem;
+    border-radius: 12px;
+    box-shadow: none;
+    transition: all 0.2s ease;
+    min-width: 180px;
+    text-align: center;
+    font-weight: 600 !important;
+}
+
+    .btn-role:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+.btn-teacher {
+    background: #6c757d;
+    color: white;
+    border: 2px solid #6c757d;
+}
+
+    .btn-teacher:hover {
+        background: #5a6268;
+        border-color: #5a6268;
+    }
+
+.btn-student {
+    background: #e9ecef;
+    color: #495057;
+    border: 2px solid #ced4da;
+}
+
+    .btn-student:hover {
+        background: #dee2e6;
+        border-color: #adb5bd;
+    }
+
+/* Адаптация под телефон */
+@media (max-width: 576px) {
+    .card, .content-box {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .school-day-header {
+        margin: -18px -18px 18px -18px;
+        padding: 10px 14px;
+        font-size: 1.05rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .btn-role {
+        min-width: 150px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .schedule-day-title {
+        font-size: 1rem;
+        padding: 6px 10px;
+    }
+}

@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✏️ Расписание (учитель)</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <h2>✏️ Редактор расписания</h2>
+        <p class="text-muted">Заполните расписание для понедельника–пятницы.</p>
+
+        <form id="scheduleForm">
+            <!-- Понедельник -->
+            <div class="card mb-4">
+                <div class="card-header school-day-header">Понедельник</div>
+                <div class="card-body">
+                    <div class="row">
+                        <script>
+              for (let i = 1; i <= 8; i++) {
+                document.write(`<div class="col-12 col-md-6 col-lg-4 mb-2">
+                  <label class="form-label">Урок ${i}</label>
+                  <input type="text" name="mon_${i}" class="form-control" placeholder="Предмет">
+                </div>`);
+              }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вторник -->
+            <div class="card mb-4">
+                <div class="card-header school-day-header">Вторник</div>
+                <div class="card-body">
+                    <div class="row">
+                        <script>
+              for (let i = 1; i <= 8; i++) {
+                document.write(`<div class="col-12 col-md-6 col-lg-4 mb-2">
+                  <label class="form-label">Урок ${i}</label>
+                  <input type="text" name="tue_${i}" class="form-control" placeholder="Предмет">
+                </div>`);
+              }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Среда -->
+            <div class="card mb-4">
+                <div class="card-header school-day-header">Среда</div>
+                <div class="card-body">
+                    <div class="row">
+                        <script>
+              for (let i = 1; i <= 8; i++) {
+                document.write(`<div class="col-12 col-md-6 col-lg-4 mb-2">
+                  <label class="form-label">Урок ${i}</label>
+                  <input type="text" name="wed_${i}" class="form-control" placeholder="Предмет">
+                </div>`);
+              }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Четверг -->
+            <div class="card mb-4">
+                <div class="card-header school-day-header">Четверг</div>
+                <div class="card-body">
+                    <div class="row">
+                        <script>
+              for (let i = 1; i <= 8; i++) {
+                document.write(`<div class="col-12 col-md-6 col-lg-4 mb-2">
+                  <label class="form-label">Урок ${i}</label>
+                  <input type="text" name="thu_${i}" class="form-control" placeholder="Предмет">
+                </div>`);
+              }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пятница -->
+            <div class="card mb-4">
+                <div class="card-header school-day-header">Пятница</div>
+                <div class="card-body">
+                    <div class="row">
+                        <script>
+              for (let i = 1; i <= 8; i++) {
+                document.write(`<div class="col-12 col-md-6 col-lg-4 mb-2">
+                  <label class="form-label">Урок ${i}</label>
+                  <input type="text" name="fri_${i}" class="form-control" placeholder="Предмет">
+                </div>`);
+              }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-success w-100">✅ Сохранить расписание</button>
+            <a href="index.html" class="btn btn-outline-secondary mt-3">← Назад</a>
+        </form>
+
+        <div id="status" class="mt-3"></div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+            const firebaseConfig = {
+  apiKey: "AIzaSyBlrP4_CVgWAYDVdFH6N_8AFHULovlUmRs",
+  authDomain: "school-schedule-1cb53.firebaseapp.com",
+  databaseURL: "https://school-schedule-1cb53-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "school-schedule-1cb53",
+  storageBucket: "school-schedule-1cb53.firebasestorage.app",
+  messagingSenderId: "828450623168",
+  appId: "1:828450623168:web:cf35f55a1130b2e025e725"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Загрузка текущего расписания (если есть)
+    window.onload = function() {
+      db.ref('schedule').once('value').then(snapshot => {
+        const data = snapshot.val();
+        if (data) {
+          for (let day in data) {
+            for (let num in data[day]) {
+              const input = document.querySelector(`input[name="${day}_${num}"]`);
+              if (input) input.value = data[day][num];
+            }
+          }
+        }
+      });
+    };
+
+
+    document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const schedule = { mon: {}, tue: {}, wed: {}, thu: {}, fri: {} };
+
+      for (let [name, value] of formData.entries()) {
+        if (value.trim() === '') continue;
+        const [day, num] = name.split('_');
+        schedule[day][num] = value.trim();
+      }
+
+      db.ref('schedule').set(schedule)
+        .then(() => {
+          document.getElementById('status').innerHTML =
+            '<div class="alert alert-success">✅ Расписание успешно сохранено!</div>';
+        })
+        .catch(err => {
+          document.getElementById('status').innerHTML =
+            `<div class="alert alert-danger">❌ Ошибка: ${err.message}</div>`;
+        });
+    });
+    </script>
+</body>
+</html>
